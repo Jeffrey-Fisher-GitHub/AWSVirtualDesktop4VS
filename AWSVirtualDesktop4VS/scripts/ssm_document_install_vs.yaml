@@ -1,0 +1,14 @@
+schemaVersion: '2.2'
+description: Install Visual Studio Community 2022 with VB/.NET workloads
+parameters: {}
+mainSteps:
+  - action: aws:runPowerShellScript
+    name: CopyAndInstall
+    inputs:
+      runCommand:
+        - '[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12'
+        - '$dir="C:\\Temp\\vs"; New-Item -Type Directory -Force -Path $dir | Out-Null'
+        - 'Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Jeffrey-Fisher-GitHub/AWSVirtualDesktop4VS/main/scripts/install_prereqs.ps1" -OutFile "$dir\install_prereqs.ps1"'
+        - 'Invoke-WebRequest -Uri "https://raw.githubusercontent.com/Jeffrey-Fisher-GitHub/AWSVirtualDesktop4VS/main/scripts/install_vs_2022.ps1" -OutFile "$dir\install_vs_2022.ps1"'
+        - 'powershell -ExecutionPolicy Bypass -File "$dir\install_prereqs.ps1"'
+        - 'powershell -ExecutionPolicy Bypass -File "$dir\install_vs_2022.ps1"'

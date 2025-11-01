@@ -1,0 +1,8 @@
+region             = "us-east-2"
+directory_password = "ChangeThis-StrongPassw0rd!"
+user_password      = "TempPassw0rd!23"
+user_list          = ["student1","student2","student3"]
+
+# After running ./deploy/resolve_bundle_id.sh, paste the result here, e.g.:
+# workspaces_bundle = "wsb-xxxxxxxxx"
+workspaces_bundle  = ""
